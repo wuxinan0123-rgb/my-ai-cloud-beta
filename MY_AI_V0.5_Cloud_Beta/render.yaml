@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: my-ai-private-beta
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: MYAI_DATA_DIR
+        value: /var/data
+      - key: MYAI_COOKIE_SECURE
+        value: "true"
+      - key: MYAI_ALLOW_OPEN_SIGNUP
+        value: "false"
+      - key: MYAI_INVITE_CODE
+        sync: false
+      - key: MODEL_API_KEY
+        sync: false
+      - key: MODEL_BASE_URL
+        value: https://api.openai.com/v1
+      - key: MODEL_NAME
+        value: gpt-4.1-mini
+    disk:
+      name: my-ai-data
+      mountPath: /var/data
+      sizeGB: 1
